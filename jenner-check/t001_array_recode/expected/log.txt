@@ -1,0 +1,68 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data practice;
+5          set sashelp.cars(obs=100);
+6
+7          /********************
+8           Example 1
+9          *********************/
+10         *array to change character variables make, model, type and origin to all uppercase letters;
+11         array miss make model type origin;
+12         	do i=1 to dim(miss);
+13         		miss[i]=upcase(miss[i]);
+14         	end;drop i;
+15
+16         /********************
+17          Example 2
+18         *********************/
+19         *array to add 10 to numeric variables msrp, invoice and weight if they are not missing;
+20         array up msrp invoice weight;
+21         	do i=1 to dim(up);
+22         		if up[i] ^=. then up[i]= up[i]+10;
+23         	end;drop i;
+24
+25         /********************
+26          Example 3
+27         *********************/
+28         *array to multiply variables weight to length by 2;
+29         array z weight -- length;
+30         	do i=1 to dim(z);
+31         		z[i]= z[i] * 2;
+32         	end;drop i;
+33
+34         /********************
+35          Example 4
+36         *********************/
+37         *new variable for counting how many fiels have value greater than 3, per car;
+38         var_cnt=0;
+39
+40         *array to count the number of fields with values greater than 3;
+41         array r enginesize cylinders ;
+42         	do i=1 to dim(r);
+43         		if r[i] >3 then var_cnt+1;
+44         	end; drop i;
+45
+46         /********************
+47          Example 5
+48         *********************/
+49
+50         *array to recode all character fields with missing data to the word "Unknown"
+51         *doing this to ALL of one type of variable could be very heavy on SAS processing so only do so if required;
+52         array b _character_ ;
+53         	do i=1 to dim(b);
+54         		if b[i]="" then b[i]="Unknown";
+55         	end; drop i;
+56
+57
+58         run;
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+
+NOTE: There were 100 observations read from the data set SASHELP.CARS.
+NOTE: The data set WORK.PRACTICE has 100 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

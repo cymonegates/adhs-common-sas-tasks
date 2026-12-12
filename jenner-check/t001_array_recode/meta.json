@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_array_recode",
+  "source_file": "common-sas-code.sas",
+  "source_blob_sha": "a791aa3feef3fe444443f0549142126ae15e1d1e",
+  "source_commit": "aef3986be36fd371dc7c7d12d9d34ee310718594",
+  "notes": "Lines 81-135 (the five array examples on sashelp.cars) copied byte-identical; email and error-check sections need SMTP and are not bundled."
+}
