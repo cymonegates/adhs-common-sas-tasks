@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-12T00:00:00Z",
+  "_captured_run_id": "r_0f93ccb98f914a7889d723e0e6de00cb",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 100 observations read from the data set SASHELP.CARS.",
+    "NOTE: The data set WORK.PRACTICE has 100 observations and 16 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
